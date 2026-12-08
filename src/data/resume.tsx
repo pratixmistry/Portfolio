@@ -186,14 +186,6 @@ export const DATA = {
   },
   work: [
     {
-      company: "Mistura Software Technologies",
-      href: "https://mistura.in/",
-      title: "Webflow Developer",
-      logoUrl: "/logos/mistura.png",
-      start: "Jul 2026",
-      end: "Aug 2026",
-    },
-    {
       company: "Bacancy",
       href: "https://www.bacancytechnology.com/",
       badges: [],
