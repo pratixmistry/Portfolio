@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1024" height="1024">
-  <title>PMX</title>
-  <rect width="100" height="100" fill="#1F51FF"/>
-  <!-- Scaled to stay clear of the edge when platforms crop the square to a circle -->
-  <g transform="translate(50 50) scale(0.62) translate(-39.5 -39)">
-    <path d="M49 5H57A17 17 0 0 1 57 39H49V73L27 39L5 73V5L27 39L49 5V39" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
-</svg>
