@@ -185,6 +185,18 @@ export const DATA = {
     },
   },
   work: [
+       {
+      company: "Mistura",
+      href: "https://mistura.in/",
+      badges: [],
+      location: "Bengaluru, IN",
+      title: "Webflow Developer",
+      logoUrl: "/logos/mistura.png",
+      start: "Jul 2026",
+      end: "Aug 2026",
+      description:
+        "",
+    },
     {
       company: "Bacancy",
       href: "https://www.bacancytechnology.com/",
@@ -230,6 +242,15 @@ export const DATA = {
         "Marketing site for Advaita Intelligence, an AI analytics platform. Built the frontend in React and TypeScript.",
       technologies: ["React", "TypeScript"],
       image: "/platforms.webp",
+    },
+     {
+      title: "21 MEDIA",
+      href: "https://www.21media.in/",
+      active: true,
+      description:
+        "Designed and developed a digital experience for 21Media, a creative agency focused on brand storytelling, Webflow development, and performance marketing.",
+      technologies: ["Webflow"],
+      image: "/21media.webp",
     },
   ],
 } as const;
