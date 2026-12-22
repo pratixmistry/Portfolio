@@ -71,27 +71,6 @@ export function ProjectCard({
             <div className="w-full h-full bg-muted" />
           )}
         </div>
-        {/* {links && links.length > 0 && (
-          <div className="absolute top-2 right-2 flex flex-wrap gap-2">
-            {links.map((link, idx) => (
-              <a
-                href={link.href}
-                key={idx}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e: React.MouseEvent) => e.stopPropagation()}
-              >
-                <Badge
-                  className="flex items-center gap-1.5 text-xs bg-black text-white hover:bg-black/90"
-                  variant="default"
-                >
-                  {link.icon}
-                  {link.type}
-                </Badge>
-              </a>
-            ))}
-          </div>
-        )} */}
       </div>
       <div className="p-4 flex flex-col gap-3 flex-1">
         <div className="flex items-start justify-between gap-2">
@@ -111,7 +90,6 @@ export function ProjectCard({
                 title
               )}
             </h3>
-            {/* <time className="text-xs text-muted-foreground">{dates}</time> */}
           </div>
           {href && (
             <ArrowUpRight

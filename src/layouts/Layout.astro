@@ -124,16 +124,18 @@ const structuredData =
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- FOUC prevention: apply stored theme before first paint.
-         Defaults to light to match NavbarIsland's ThemeProvider (defaultTheme="light"). -->
+    <!-- FOUC prevention: apply the stored theme (or the system preference
+         when none is stored) before first paint, matching NavbarIsland's
+         ThemeProvider (defaultTheme="system"). -->
     <script is:inline>
       (function () {
         try {
-          if (localStorage.getItem("theme") === "dark") {
-            document.documentElement.classList.add("dark");
-          } else {
-            document.documentElement.classList.remove("dark");
-          }
+          var stored = localStorage.getItem("theme");
+          var dark =
+            stored === "dark" ||
+            (stored !== "light" &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.toggle("dark", dark);
         } catch (_) {}
       })();
     </script>

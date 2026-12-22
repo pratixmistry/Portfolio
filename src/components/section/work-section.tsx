@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 import { useState } from "react";
 import {
   Accordion,
@@ -43,7 +42,7 @@ function LogoImage({ src, alt }: { src: string; alt: string }) {
 
 type Work = (typeof DATA.work)[number];
 
-function WorkSummary({ work, expandable }: { work: Work; expandable: boolean }) {
+function WorkSummary({ work }: { work: Work }) {
   return (
     <div className="flex items-center gap-x-3 justify-between w-full text-left">
       <div className="flex items-center gap-x-3 flex-1 min-w-0">
@@ -51,8 +50,7 @@ function WorkSummary({ work, expandable }: { work: Work; expandable: boolean }) 
         <div className="flex-1 min-w-0 gap-0.5 flex flex-col">
           <div className="font-medium text-base leading-none flex items-center gap-2">
             {work.company}
-            {expandable && (
-              <span className="relative inline-flex items-center w-3.5 h-3.5">
+            <span className="relative inline-flex items-center w-3.5 h-3.5">
                 <ChevronRight
                   className={cn(
                     "absolute h-3.5 w-3.5 shrink-0 text-muted-foreground stroke-2 transition-all duration-300 ease-out",
@@ -67,9 +65,8 @@ function WorkSummary({ work, expandable }: { work: Work; expandable: boolean }) 
                     "opacity-0 rotate-0",
                     "group-data-[state=open]:opacity-100 group-data-[state=open]:rotate-180",
                   )}
-                />
-              </span>
-            )}
+              />
+            </span>
           </div>
           <div className="font-sans text-sm text-muted-foreground">
             {work.title}
@@ -88,27 +85,23 @@ function WorkSummary({ work, expandable }: { work: Work; expandable: boolean }) 
 export default function WorkSection() {
   return (
     <Accordion type="single" collapsible className="w-full grid gap-6">
-      {DATA.work.map((work) =>
-        "description" in work ? (
-          <AccordionItem
-            key={work.company}
-            value={work.company}
-            className="w-full border-b-0 grid gap-2"
+      {DATA.work.map((work) => (
+        <AccordionItem
+          key={work.company}
+          value={work.company}
+          className="w-full border-b-0 grid gap-2"
+        >
+          <AccordionTrigger className="hover:no-underline p-0 cursor-pointer transition-colors rounded-none group [&>svg]:hidden">
+            <WorkSummary work={work} />
+          </AccordionTrigger>
+          <AccordionContent
+            forceMount
+            className="p-0 ml-13 text-sm text-muted-foreground"
           >
-            <AccordionTrigger className="hover:no-underline p-0 cursor-pointer transition-colors rounded-none group [&>svg]:hidden">
-              <WorkSummary work={work} expandable />
-            </AccordionTrigger>
-            <AccordionContent forceMount className="p-0 ml-13 text-sm text-muted-foreground">
-              {work.description}
-            </AccordionContent>
-          </AccordionItem>
-        ) : (
-          // No description yet: a plain row, not an expandable one
-          <div key={work.company} className="w-full">
-            <WorkSummary work={work} expandable={false} />
-          </div>
-        ),
-      )}
+            {work.description}
+          </AccordionContent>
+        </AccordionItem>
+      ))}
     </Accordion>
   );
 }

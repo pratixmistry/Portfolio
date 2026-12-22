@@ -5,6 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DATA } from "@/data/resume";
 import { toParagraphs } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
+import { SkillIcon } from "@/components/skill-icons";
 import ContactSection from "@/components/section/contact-section";
 import PhotosSection from "@/components/section/photos-section";
 import ProjectsSection from "@/components/section/projects-section";
@@ -75,15 +76,16 @@ const sectionComponents: Record<string, React.ReactNode> = {
                       className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none"
                     />
                   ) : (
-                    <div className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none" />
+                    <div
+                      aria-hidden
+                      className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none flex items-center justify-center text-sm font-semibold text-muted-foreground"
+                    >
+                      {education.school.charAt(0)}
+                    </div>
                   )}
                   <div className="flex-1 min-w-0 flex flex-col gap-0.5">
                     <div className="font-medium leading-none flex items-center gap-2">
                       {education.school}
-                      {/* <ArrowUpRight
-                        className="h-3.5 w-3.5 text-muted-foreground opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200"
-                        aria-hidden
-                      /> */}
                     </div>
                     <div className="font-sans text-sm text-muted-foreground">
                       {education.degree}
@@ -118,20 +120,7 @@ const sectionComponents: Record<string, React.ReactNode> = {
             <li key={skill.name}>
               <BlurFade delay={id * 0.03}>
                 <span className="inline-flex h-9 items-center gap-2 rounded-lg border bg-background px-3 text-sm font-medium">
-                  <img
-                    src={skill.iconDark}
-                    alt=""
-                    width={20}
-                    height={20}
-                    className="size-5 object-contain dark:hidden"
-                  />
-                  <img
-                    src={skill.iconLight}
-                    alt=""
-                    width={20}
-                    height={20}
-                    className="hidden size-5 object-contain dark:block"
-                  />
+<SkillIcon name={skill.name} className="size-5 shrink-0" />
                   {skill.name}
                 </span>
               </BlurFade>
