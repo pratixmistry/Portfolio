@@ -54,7 +54,7 @@ export const DATA = {
       enabled: true,
       label: "Contact",
       heading: "Get in Touch",
-      text: "Looking for my next frontend opportunity. Have something interesting in mind? Let’s talk.",
+      text: "Looking for my next role or project. Have something interesting in mind? Let’s talk.",
       // Availability badge and hire CTAs; set to null to hide them
       availability: {
         status: "Open to work",
