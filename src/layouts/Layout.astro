@@ -31,7 +31,7 @@ const pathname = Astro.url.pathname.replace(/(.)\/$/, "$1");
 const canonical = canonicalURL ?? new URL(pathname, CONFIG.site.url).href;
 const pageTitle = title
   ? CONFIG.seo.titleTemplate.replace("%s", title).replace("%n", DATA.siteName)
-  : `${DATA.name} - ${DATA.designation}`;
+  : `${DATA.name} - ${DATA.designation} in Ahmedabad, India`;
 const ogImage = image
   ? image.startsWith("http")
     ? image
@@ -82,7 +82,18 @@ const structuredData =
             url: homeUrl,
             image: `${CONFIG.site.url}${DATA.avatarUrl}`,
             jobTitle: DATA.designation,
+            alternateName: DATA.siteName,
+            nationality: "Indian",
             description: DATA.description,
+            workLocation: {
+              "@type": "Place",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Ahmedabad",
+                addressRegion: "Gujarat",
+                addressCountry: "IN",
+              },
+            },
             email: DATA.contact.email,
             address: {
               "@type": "PostalAddress",
@@ -93,13 +104,23 @@ const structuredData =
             knowsAbout: [
               ...DATA.skills.map((skill) => skill.name),
               "Frontend development",
+              "Webflow development",
+              "Client-First Webflow development",
+              "Figma to Webflow",
               "Web accessibility",
-              "Web performance",
+              "Core Web Vitals",
+              "Technical SEO",
             ],
+            knowsLanguage: ["English", "Gujarati"],
             hasOccupation: {
               "@type": "Occupation",
               name: DATA.designation,
               skills: DATA.skills.map((skill) => skill.name).join(", "),
+              occupationLocation: [
+                { "@type": "City", name: "Ahmedabad" },
+                { "@type": "State", name: "Gujarat" },
+                { "@type": "Country", name: "India" },
+              ],
             },
             alumniOf: DATA.education.map((education) => ({
               "@type": "CollegeOrUniversity",
