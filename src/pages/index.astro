@@ -1,9 +1,23 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import HomePage from "@/components/HomePage";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft))
+  .sort(
+    (a, b) =>
+      new Date(b.data.publishedAt).getTime() -
+      new Date(a.data.publishedAt).getTime(),
+  )
+  .slice(0, 3)
+  .map((post) => ({
+    id: post.id,
+    title: post.data.title,
+    publishedAt: post.data.publishedAt,
+  }));
 ---
 
 <Layout>
   {/* Static: no hydration. Only the navbar island ships JS. */}
-  <HomePage />
+  <HomePage posts={posts} />
 </Layout>

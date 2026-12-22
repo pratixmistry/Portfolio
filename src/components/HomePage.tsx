@@ -2,13 +2,71 @@ import React from "react";
 import BlurFade from "@/components/magicui/blur-fade";
 import { DATA } from "@/data/resume";
 import { toParagraphs } from "@/lib/utils";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
 import ContactSection from "@/components/section/contact-section";
 import PhotosSection from "@/components/section/photos-section";
 import ProjectsSection from "@/components/section/projects-section";
 import WorkSection from "@/components/section/work-section";
 
 const STAGGER = 0.05;
+
+export interface HomePost {
+  id: string;
+  title: string;
+  publishedAt: string;
+}
+
+function WritingSection({ posts }: { posts: HomePost[] }) {
+  const { label, link } = DATA.sections.writing;
+  if (posts.length === 0) return null;
+  return (
+    <section id="writing">
+      <div className="flex min-h-0 flex-col gap-y-4">
+        <div className="flex items-center w-full">
+          <h2 className="text-primary text-sm font-medium">{label}</h2>
+          <div className="flex-1 h-px bg-linear-to-l from-transparent from-5% via-border via-95% to-transparent" />
+        </div>
+        <div className="flex flex-col gap-5">
+          {posts.map((post, id) => (
+            <a
+              key={post.id}
+              className="flex items-start gap-x-2 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              href={`/blog/${post.id}`}
+            >
+              <span className="text-xs font-mono tabular-nums font-medium mt-[5px]">
+                {String(id + 1).padStart(2, "0")}.
+              </span>
+              <div className="flex flex-col gap-y-2 flex-1">
+                <p className="flex items-start gap-1 tracking-tight text-lg font-medium">
+                  <span className="group-hover:text-foreground transition-colors">
+                    {post.title}
+                  </span>
+                  <ChevronRight
+                    className="mt-1.5 size-4 shrink-0 stroke-3 text-muted-foreground opacity-0 -translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0"
+                    aria-hidden
+                  />
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {post.publishedAt}
+                </p>
+              </div>
+            </a>
+          ))}
+        </div>
+        <a
+          href={link.href}
+          className="group inline-flex h-9 w-fit items-center gap-1 self-end rounded-lg border border-border px-3 text-sm text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
+          {link.label}
+          <ArrowRight
+            className="size-3.5 transition-transform group-hover:translate-x-0.5"
+            aria-hidden
+          />
+        </a>
+      </div>
+    </section>
+  );
+}
 
 const sectionComponents: Record<string, React.ReactNode> = {
   about: (
@@ -137,7 +195,8 @@ const sectionComponents: Record<string, React.ReactNode> = {
   ),
 };
 
-export default function HomePage() {
+export default function HomePage({ posts = [] }: { posts?: HomePost[] }) {
+  sectionComponents.writing = <WritingSection posts={posts} />;
   const orderedSections = Object.entries(DATA.sections)
     .filter(([, s]) => s.enabled)
     .sort(([, a], [, b]) => a.order - b.order)

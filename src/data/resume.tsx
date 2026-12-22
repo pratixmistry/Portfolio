@@ -36,8 +36,15 @@ export const DATA = {
       enabled: true,
       label: "Selected Projects",
     },
-    photos: {
+    writing: {
       order: 6,
+      enabled: true,
+      label: "Writing",
+      heading: "Writing",
+      link: { label: "All posts", href: "/blog" },
+    },
+    photos: {
+      order: 7,
       enabled: true,
       label: "Photos",
       heading: "My Recent Travels",
@@ -50,7 +57,7 @@ export const DATA = {
       link: { label: "See all photos", href: "/travel" },
     },
     contact: {
-      order: 7,
+      order: 8,
       enabled: true,
       label: "Contact",
       heading: "Get in Touch",
