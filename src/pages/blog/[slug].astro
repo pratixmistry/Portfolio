@@ -24,7 +24,7 @@ export async function getStaticPaths() {
 }
 
 const { post, previousPost, nextPost } = Astro.props;
-const { title, publishedAt, updatedAt, summary, image } = post.data;
+const { title, publishedAt, updatedAt, summary, image, tags } = post.data;
 const slug = post.id;
 
 const { Content } = await render(post);
@@ -42,9 +42,26 @@ const jsonLd = JSON.stringify({
     : `${CONFIG.site.url}${image}`
     : `${CONFIG.site.url}${DATA.ogImage}`,
   url: `${CONFIG.site.url}/blog/${slug}`,
+  mainEntityOfPage: `${CONFIG.site.url}/blog/${slug}`,
+  inLanguage: "en-IN",
+  keywords: tags.join(", "),
+  articleSection: tags[0],
+  wordCount: post.body ? post.body.split(/\s+/).length : undefined,
   author: {
     "@type": "Person",
+    "@id": `${CONFIG.site.url}/#person`,
     name: DATA.name,
+    url: CONFIG.site.url,
+  },
+  publisher: {
+    "@type": "Person",
+    "@id": `${CONFIG.site.url}/#person`,
+    name: DATA.name,
+  },
+  isPartOf: {
+    "@type": "Blog",
+    "@id": `${CONFIG.site.url}/blog`,
+    name: `${DATA.name} Blog`,
   },
 }).replace(/</g, "\\u003c");
 ---
@@ -57,6 +74,7 @@ const jsonLd = JSON.stringify({
   type="article"
   publishedTime={publishedAt}
   modifiedTime={updatedAt ?? publishedAt}
+  tags={tags}
 >
   <section id="blog">
     <script is:inline type="application/ld+json" set:html={jsonLd} />

@@ -26,10 +26,37 @@ const posts = page.data.map((post) => ({
 
 <!-- An empty blog is thin content: keep it out of search until there are posts -->
 <Layout
-  title="Blog"
-  description="Thoughts on software development, life, and more."
+  title="Blog: Webflow, frontend and web performance"
+  description="Notes on Webflow (Client-First, Finsweet, GSAP), frontend development, and web performance by Pratik Mistry, a frontend and Webflow developer in Ahmedabad, India."
   noindex={page.total === 0}
 >
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "@id": `${CONFIG.site.url}/blog`,
+      name: "Pratik Mistry Blog",
+      description:
+        "Notes on Webflow, frontend development, and web performance.",
+      url: `${CONFIG.site.url}/blog`,
+      inLanguage: "en-IN",
+      author: {
+        "@type": "Person",
+        "@id": `${CONFIG.site.url}/#person`,
+        name: "Pratik Mistry",
+        url: CONFIG.site.url,
+      },
+      blogPost: page.data.map((post) => ({
+        "@type": "BlogPosting",
+        headline: post.data.title,
+        url: `${CONFIG.site.url}/blog/${post.id}`,
+        datePublished: post.data.publishedAt,
+        description: post.data.summary,
+      })),
+    }).replace(/</g, "\\u003c")}
+  />
   <BlogList
     posts={posts}
     allPostsCount={page.total}
