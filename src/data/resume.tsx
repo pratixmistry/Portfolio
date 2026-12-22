@@ -14,7 +14,7 @@ export const DATA = {
     "I'm a frontend developer with 3+ years of experience building websites and web applications, mostly for international B2B clients. I work mainly in Webflow, React, Next.js and TypeScript, on everything from marketing sites to enterprise dashboards.\n\nOutside work, I ride motorcycles and travel.",
   avatarUrl: "/picofme.webp",
   resume: { label: "Resume", href: "/Pratik_Mistry_Resume.pdf" },
-  ogImage: "/og.jpg",
+  ogImage: "/og/home.png",
   sections: {
     about: { order: 1, enabled: true, label: "About", heading: "About" },
     work: {
