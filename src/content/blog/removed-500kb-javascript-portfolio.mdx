@@ -1,0 +1,49 @@
+---
+title: "I removed 500 KB of JavaScript from my portfolio"
+publishedAt: "2026-12-21"
+author: "Pratik Mistry"
+summary: "My Astro portfolio was shipping about 500 KB of JavaScript to show a mostly static page. I audited it, de-hydrated everything, and now every page loads zero external JavaScript. Here is what was in there and what replaced it."
+tags: ["Astro", "Web performance", "Core Web Vitals", "Frontend"]
+---
+
+My portfolio is a single column page with my name, my work, and a dock at the bottom. It was shipping roughly 500 KB of JavaScript.
+
+I only noticed because I audited my own site properly. The stack was Astro with React components, which should mean fast, mostly static pages. Instead, the homepage hydrated the entire page with `client:load`, so every visitor downloaded React, an animation library, tooltip and accordion primitives, and my whole component tree, just to read about me.
+
+For someone who lists Core Web Vitals as a skill, that was embarrassing. So I fixed it, on a branch, with before and after numbers.
+
+## What the JavaScript was actually doing
+
+When I listed every interactive thing on the page, the honest answer was: almost nothing.
+
+The work experience accordion expanded and collapsed. The dock showed tooltips. The theme toggle switched dark and light mode. A canvas grid flickered in the header. Sections blurred in as you scrolled.
+
+Everything else, the hero, about, skills, projects, photos, contact card, was static content being hydrated for no reason. The animations were the only real behaviour, and they were costing half a megabyte.
+
+## What replaced each piece
+
+**The accordion became native HTML.** A `<details>` element with a shared `name` attribute gives you one-open-at-a-time accordion behaviour with zero JavaScript, keyboard support included. The chevron rotates with a CSS `group-open` variant.
+
+**The dock became a static Astro component.** Links are plain anchors, tooltips are CSS on hover and focus, and the theme toggle is a few lines of inline script that toggles a class and saves the choice to localStorage. A tiny script in the head applies the saved or system theme before first paint, so there is no flash.
+
+**The flickering canvas became CSS.** A radial gradient dot pattern with a fade mask gives the same textured header with no canvas and no animation loop. I will admit I removed it entirely at first in the name of minimalism, then brought the look back when I realised I actually liked it. Performance work should not mean stripping out character. It means getting the same character cheaper.
+
+**Skill icons went through three lives.** They started as hotlinked images from four different third party sites, with light and dark variants, up to twenty requests. Then inline SVG brand marks. Then I removed them completely and kept just the skill names. The names were always the information. The icons were decoration I was paying requests for.
+
+**Scroll animations were deleted.** The blur fade effect was nice, but content that needs JavaScript to become visible is a liability on slow devices. Everything renders visible now, immediately.
+
+## The result
+
+Before: about 502 KB of JavaScript across the built site, with the homepage hydrating everything on load.
+
+After: zero external JavaScript files referenced by the homepage, blog, travel page, or 404. The only scripts left are two small inline ones for the theme. Type checking passes with zero errors, and along the way I found and fixed a pre-existing type error hiding in the work section.
+
+The site looks almost the same. Same layout, same dock, same dot grid, same dark mode. It just stopped asking every visitor's phone to run an application in order to read a page.
+
+## What I took from this
+
+Frameworks make it easy to ship JavaScript by default and hard to notice you did. Astro's whole pitch is that you opt into hydration island by island, but one `client:load` on a top level component quietly opts you back into a full single page app.
+
+My rule now, for my own site and for client work: every kilobyte of JavaScript has to name the interaction it pays for. If it cannot, it goes.
+
+I am a frontend and Webflow developer in Ahmedabad, India. If your marketing site feels heavier than it should, I am happy to look at why. [pratixmistry@gmail.com](mailto:pratixmistry@gmail.com)

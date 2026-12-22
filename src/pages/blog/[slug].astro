@@ -8,7 +8,7 @@ import { mdxComponents } from "@/mdx-components";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog");
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
   const sortedPosts = [...posts].sort((a, b) => {
     if (new Date(a.data.publishedAt) > new Date(b.data.publishedAt)) return -1;
     return 1;
@@ -24,13 +24,33 @@ export async function getStaticPaths() {
 }
 
 const { post, previousPost, nextPost } = Astro.props;
-const { title, publishedAt, updatedAt, summary, image } = post.data;
+const { title, publishedAt, updatedAt, summary, image, tags } = post.data;
 const slug = post.id;
 
 const { Content } = await render(post);
 
 const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: CONFIG.site.url },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Blog",
+          item: `${CONFIG.site.url}/blog`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: title,
+          item: `${CONFIG.site.url}/blog/${slug}`,
+        },
+      ],
+    },
+    {
   "@type": "BlogPosting",
   headline: title,
   datePublished: publishedAt,
@@ -42,10 +62,29 @@ const jsonLd = JSON.stringify({
     : `${CONFIG.site.url}${image}`
     : `${CONFIG.site.url}${DATA.ogImage}`,
   url: `${CONFIG.site.url}/blog/${slug}`,
+  mainEntityOfPage: `${CONFIG.site.url}/blog/${slug}`,
+  inLanguage: "en-IN",
+  keywords: tags.join(", "),
+  articleSection: tags[0],
+  wordCount: post.body ? post.body.split(/\s+/).length : undefined,
   author: {
     "@type": "Person",
+    "@id": `${CONFIG.site.url}/#person`,
+    name: DATA.name,
+    url: CONFIG.site.url,
+  },
+  publisher: {
+    "@type": "Person",
+    "@id": `${CONFIG.site.url}/#person`,
     name: DATA.name,
   },
+  isPartOf: {
+    "@type": "Blog",
+    "@id": `${CONFIG.site.url}/blog`,
+    name: `${DATA.name} Blog`,
+  },
+    },
+  ],
 }).replace(/</g, "\\u003c");
 ---
 
@@ -57,6 +96,7 @@ const jsonLd = JSON.stringify({
   type="article"
   publishedTime={publishedAt}
   modifiedTime={updatedAt ?? publishedAt}
+  tags={tags}
 >
   <section id="blog">
     <script is:inline type="application/ld+json" set:html={jsonLd} />

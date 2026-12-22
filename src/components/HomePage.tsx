@@ -1,7 +1,5 @@
 import React from "react";
-import { MotionConfig } from "motion/react";
 import BlurFade from "@/components/magicui/blur-fade";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DATA } from "@/data/resume";
 import { toParagraphs } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
@@ -75,15 +73,16 @@ const sectionComponents: Record<string, React.ReactNode> = {
                       className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none"
                     />
                   ) : (
-                    <div className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none" />
+                    <div
+                      aria-hidden
+                      className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none flex items-center justify-center text-sm font-semibold text-muted-foreground"
+                    >
+                      {education.school.charAt(0)}
+                    </div>
                   )}
                   <div className="flex-1 min-w-0 flex flex-col gap-0.5">
                     <div className="font-medium leading-none flex items-center gap-2">
                       {education.school}
-                      {/* <ArrowUpRight
-                        className="h-3.5 w-3.5 text-muted-foreground opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200"
-                        aria-hidden
-                      /> */}
                     </div>
                     <div className="font-sans text-sm text-muted-foreground">
                       {education.degree}
@@ -118,21 +117,7 @@ const sectionComponents: Record<string, React.ReactNode> = {
             <li key={skill.name}>
               <BlurFade delay={id * 0.03}>
                 <span className="inline-flex h-9 items-center gap-2 rounded-lg border bg-background px-3 text-sm font-medium">
-                  <img
-                    src={skill.iconDark}
-                    alt=""
-                    width={20}
-                    height={20}
-                    className="size-5 object-contain dark:hidden"
-                  />
-                  <img
-                    src={skill.iconLight}
-                    alt=""
-                    width={20}
-                    height={20}
-                    className="hidden size-5 object-contain dark:block"
-                  />
-                  {skill.name}
+{skill.name}
                 </span>
               </BlurFade>
             </li>
@@ -159,18 +144,18 @@ export default function HomePage() {
     .map(([key]) => key);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-dvh flex flex-col gap-12 sm:gap-14 relative">
+    <div className="min-h-dvh flex flex-col gap-12 sm:gap-14 relative">
         <section id="hero">
           <div className="mx-auto w-full max-w-2xl space-y-6">
-            <Avatar className="size-24 md:size-31 border rounded-full shadow-lg ring-4 ring-muted">
-              <AvatarImage
-                alt={DATA.name}
-                src={DATA.avatarUrl}
-                className="object-cover"
-              />
-              <AvatarFallback>{DATA.initials}</AvatarFallback>
-            </Avatar>
+            <img
+              alt={DATA.name}
+              src={DATA.avatarUrl}
+              width={320}
+              height={320}
+              fetchPriority="high"
+              decoding="async"
+              className="size-24 md:size-31 border rounded-full shadow-lg ring-4 ring-muted object-cover"
+            />
             <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-4">
               <div className="gap-1 flex flex-col">
                 <h1 className="font-bold text-3xl sm:text-4xl lg:text-3xl tracking-tight">
@@ -217,10 +202,9 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-        {orderedSections.map((key) => (
-          <React.Fragment key={key}>{sectionComponents[key]}</React.Fragment>
-        ))}
-      </div>
-    </MotionConfig>
+      {orderedSections.map((key) => (
+        <React.Fragment key={key}>{sectionComponents[key]}</React.Fragment>
+      ))}
+    </div>
   );
 }

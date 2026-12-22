@@ -1,7 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -10,8 +11,8 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-sans: "Inter Variable", sans-serif;
-  --font-mono: "Inter Variable", sans-serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -33,6 +34,19 @@
 }
 
 /* Theme color tokens (:root / .dark) are injected from src/data/config.ts in Layout.astro */
+
+@layer components {
+  /* Static dot grid: the FlickeringGrid look with no canvas and no JS.
+     Pair with a mask-image gradient to fade it out. */
+  .dot-grid {
+    background-image: radial-gradient(
+      circle,
+      color-mix(in srgb, currentColor 40%, transparent) 1px,
+      transparent 1.5px
+    );
+    background-size: 4px 4px;
+  }
+}
 
 @layer base {
   * {

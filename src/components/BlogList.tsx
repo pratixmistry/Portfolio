@@ -1,6 +1,5 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import { ChevronRight } from "lucide-react";
-import { MotionConfig } from "motion/react";
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -26,7 +25,6 @@ interface BlogListProps {
 
 export default function BlogList({ posts, allPostsCount, pagination, pageSize }: BlogListProps) {
   return (
-    <MotionConfig reducedMotion="user">
       <section id="blog">
         <BlurFade delay={BLUR_FADE_DELAY}>
           <h1 className="text-2xl font-semibold tracking-tight mb-4">
@@ -36,7 +34,7 @@ export default function BlogList({ posts, allPostsCount, pagination, pageSize }:
             </span>
           </h1>
           <p className="text-sm text-muted-foreground mb-8">
-            My personal reflections about web development, life, and more.
+            Notes on Webflow, frontend development, and web performance from building client sites.
           </p>
         </BlurFade>
 
@@ -56,14 +54,14 @@ export default function BlogList({ posts, allPostsCount, pagination, pageSize }:
                           {String(indexNumber).padStart(2, "0")}.
                         </span>
                         <div className="flex flex-col gap-y-2 flex-1">
-                          <p className="tracking-tight text-lg font-medium">
+                          <p className="flex items-start gap-1 tracking-tight text-lg font-medium">
                             <span className="group-hover:text-foreground transition-colors">
                               {post.title}
-                              <ChevronRight
-                                className="ml-1 inline-block size-4 stroke-3 text-muted-foreground opacity-0 -translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0"
-                                aria-hidden
-                              />
                             </span>
+                            <ChevronRight
+                              className="mt-1.5 size-4 shrink-0 stroke-3 text-muted-foreground opacity-0 -translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0"
+                              aria-hidden
+                            />
                           </p>
                           <p className="text-xs text-muted-foreground">
                             {post.publishedAt}
@@ -122,6 +120,5 @@ export default function BlogList({ posts, allPostsCount, pagination, pageSize }:
           </BlurFade>
         )}
       </section>
-    </MotionConfig>
   );
 }

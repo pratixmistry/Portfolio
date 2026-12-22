@@ -1,5 +1,5 @@
 import { Icons } from "@/components/icons";
-import { House } from "lucide-react";
+import { House, NotebookPen } from "lucide-react";
 
 export const DATA = {
   name: "Pratik Mistry",
@@ -7,7 +7,6 @@ export const DATA = {
   designation: "Frontend & Webflow Developer",
   initials: "PM",
   location: "Ahmedabad, IN",
-  locationLink: "https://www.google.com/maps/place/ahmedabad",
   // Meta description for search and AI answers: who, where, what, availability (~155 chars)
   description:
     "Pratik Mistry is a frontend and Webflow developer in Ahmedabad, India, with 3+ years building websites and web apps for B2B clients. Open to new roles.",
@@ -36,8 +35,6 @@ export const DATA = {
       order: 5,
       enabled: true,
       label: "Selected Projects",
-      heading: "Check out my latest work",
-      text: "I've worked on a variety of projects, from simple websites to complex web applications. Here are a few of my favorites.",
     },
     photos: {
       order: 6,
@@ -46,18 +43,18 @@ export const DATA = {
       heading: "My Recent Travels",
       // Shown on the homepage, matched by alt text; the full gallery is on /travel
       featured: [
-        "Pratik leaning on a motorcycle in riding gear",
-        "Motorcyclist in a red jacket riding beside the sea at sunset",
-        "Sun setting between hills, reflected in a still lake",
+        "Close-up of rough, foaming sea waves",
+        "Person photographing a sandy beach at golden hour",
+        "Feet in sneakers at the edge of a dark sand beach as a wave rolls in",
       ],
       link: { label: "See all photos", href: "/travel" },
     },
     contact: {
-      order: 8,
+      order: 7,
       enabled: true,
       label: "Contact",
       heading: "Get in Touch",
-      text: "Looking for my next frontend opportunity. Have something interesting in mind? Let’s talk.",
+      text: "Looking for my next role or project. Have something interesting in mind? Let’s talk.",
       // Availability badge and hire CTAs; set to null to hide them
       availability: {
         status: "Open to work",
@@ -84,76 +81,20 @@ export const DATA = {
     { src: "/photos/photo8.webp", alt: "Black-and-white view of an airplane wing over a city and canal", width: 1000, height: 1333 },
   ],
   skills: [
-    {
-      name: "Webflow",
-      iconLight:
-        "https://cdn.brandfetch.io/id4knLKYsV/theme/dark/symbol.svg?c=1dxbfHSJFAPEGdCLU4o5B",
-      iconDark:
-        "https://cdn.brandfetch.io/id4knLKYsV/theme/dark/symbol.svg?c=1dxbfHSJFAPEGdCLU4o5B",
-    },
-    {
-      name: "React",
-      iconLight:
-        "https://cdn.brandfetch.io/idREYlLkpD/theme/dark/id-H4pLvmU.svg?c=1dxbfHSJFAPEGdCLU4o5B",
-      iconDark:
-        "https://cdn.brandfetch.io/idREYlLkpD/theme/dark/id-H4pLvmU.svg?c=1dxbfHSJFAPEGdCLU4o5B",
-    },
-    {
-      name: "Next.js",
-      iconLight:
-        "https://vercel.com/vc-ap-b3331f/_next/static/immutable/media/next-js-dark.0c3mvpdl4phk-.svg",
-      iconDark:
-        "https://vercel.com/vc-ap-b3331f/_next/static/immutable/media/next-js-light.14klor1i4ixj-.svg",
-    },
-    {
-      name: "TypeScript",
-      iconLight:
-        "https://cdn.brandfetch.io/idKX_Hb7va/theme/dark/logo.svg?c=1dxbfHSJFAPEGdCLU4o5B",
-      iconDark:
-        "https://cdn.brandfetch.io/idKX_Hb7va/theme/dark/logo.svg?c=1dxbfHSJFAPEGdCLU4o5B",
-    },
-    {
-      name: "JavaScript",
-      iconLight:
-        "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg",
-      iconDark:
-        "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg",
-    },
-    {
-      name: "HTML",
-      iconLight:
-        "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg",
-      iconDark:
-        "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg",
-    },
-    {
-      name: "CSS",
-      iconLight:
-        "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg",
-      iconDark:
-        "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg",
-    },
-    {
-      name: "Tailwind CSS",
-      iconLight:
-        "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tailwindcss/tailwindcss-original.svg",
-      iconDark:
-        "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tailwindcss/tailwindcss-original.svg",
-    },
-    {
-      name: "Astro",
-      iconLight:
-        "https://astro.build/assets/press/astro-icon-light-gradient.svg",
-      iconDark: "https://astro.build/assets/press/astro-icon-dark.svg",
-    },
-    {
-      name: "Node.js",
-      iconLight: "https://nodejs.org/static/logos/nodejsHex.svg",
-      iconDark: "https://nodejs.org/static/logos/nodejsHex.svg",
-    },
+    { name: "Webflow" },
+    { name: "React" },
+    { name: "Next.js" },
+    { name: "TypeScript" },
+    { name: "JavaScript" },
+    { name: "HTML" },
+    { name: "CSS" },
+    { name: "Tailwind CSS" },
+    { name: "Astro" },
+    { name: "Node.js" },
   ],
   navbar: [
     { href: "/", icon: House, label: "Home" },
+    { href: "/blog", icon: NotebookPen, label: "Blog" },
   ],
   contact: {
     email: "pratixmistry@gmail.com",
@@ -204,7 +145,7 @@ export const DATA = {
       badges: [],
       location: "Ahmedabad, IN",
       title: "Frontend Developer",
-      logoUrl: "https://www.google.com/s2/favicons?domain=krishaweb.com&sz=128",
+      logoUrl: "", // no local logo file; an initials badge is shown
       start: "Jul 2023",
       end: "Sep 2025",
       description:
@@ -216,26 +157,23 @@ export const DATA = {
       school: "Ganpat University",
       href: "https://www.ganpatuniversity.ac.in/",
       degree: "Bachelor of Technology, Computer Engineering",
-      logoUrl:
-        "https://www.google.com/s2/favicons?domain=ganpatuniversity.ac.in&sz=128",
+logoUrl: "", // no local logo file; an initials badge is shown
       start: "2019",
       end: "2023",
     },
   ],
   projects: [
     {
-      title: "ADVAITA INTELLIGENCE",
+      title: "Advaita Intelligence",
       href: "https://www.acaiplatform.ai/",
-      active: true,
       description:
         "Marketing site for Advaita Intelligence, an AI analytics platform. Built the frontend in React and TypeScript.",
       technologies: ["React", "TypeScript"],
       image: "/platforms.webp",
     },
      {
-      title: "21 MEDIA",
+      title: "21 Media",
       href: "https://www.21media.in/",
-      active: true,
       description:
         "Designed and developed a digital experience for 21Media, a creative agency focused on brand storytelling, Webflow development, and performance marketing.",
       technologies: ["Webflow"],

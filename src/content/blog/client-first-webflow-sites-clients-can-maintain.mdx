@@ -1,0 +1,41 @@
+---
+title: "Client-First in Webflow: how I structure sites clients can actually maintain"
+publishedAt: "2026-12-22"
+author: "Pratik Mistry"
+summary: "After 10+ Webflow sites for international B2B clients, the build is rarely the hard part. Keeping the site maintainable after handover is. Here is how I use Client-First to make that happen."
+tags: ["Webflow", "Client-First", "Finsweet"]
+---
+
+I have built and revamped 10+ Webflow sites, mostly for international B2B clients, first at KrishaWeb and then at Bacancy. The pattern I keep seeing is simple: launching the site is not the hard part. The hard part starts three months later, when the client wants a new landing page, a teammate inherits the project, or someone has to fix a section nobody remembers building.
+
+That is why I build with Client-First, the Finsweet naming and structure system. Not because it is fashionable, but because it makes a Webflow project readable to the next person who opens it. Sometimes that next person is the client. Sometimes it is me, six months later, at 11 pm.
+
+## What Client-First actually gives you
+
+Client-First is mostly discipline, written down. A clear class naming strategy, global utility classes for spacing and typography, and a predictable page structure built from sections, containers, and padding wrappers. When every project follows the same skeleton, you stop wasting time decoding someone else's layout decisions.
+
+Three things matter most in my builds:
+
+**Naming that explains itself.** A class like `hero_content-wrapper` tells you where it lives and what it does. Compare that with the `div-block-47` style names Webflow generates by default. On a small site you can survive bad names. On a marketing site with dozens of pages and CMS templates, bad names are how small edits turn into broken layouts.
+
+**Global styles before custom classes.** Spacing, text sizes, and colours come from a small set of utility classes and variables first. Custom classes are for genuinely custom things. This keeps the design consistent and makes global changes possible. When a client asks to tighten spacing across the whole site, I want that to be a five minute job, not a page by page hunt.
+
+**Structure a client can edit safely.** Marketing teams should be able to duplicate a section, swap the copy, and publish without calling a developer. That only works if sections are self contained and the class names make it obvious what is safe to touch. I think about handover from the first section I build, not in the last week of the project.
+
+## Where Finsweet Attributes and GSAP fit
+
+Client-First handles structure. For behaviour, I reach for Finsweet Attributes when a CMS list needs filtering, sorting, or load more without custom code the client cannot maintain. It keeps advanced CMS features inside the Webflow way of working instead of bolting on scripts nobody documented.
+
+GSAP is for the moments that earn it: hero entrances, scroll based storytelling, small interactions that make a B2B site feel considered rather than templated. The rule I follow is that animation should never block content. If JavaScript fails or a visitor prefers reduced motion, the page still has to read perfectly.
+
+## The handover test
+
+Before I call a Webflow build done, I run a simple test in my head. Could a marketer on the client's team create a new page from existing sections without breaking anything? Could another developer open this project and understand the structure in ten minutes? Could I come back in six months and make a change without fear?
+
+If the answer to any of those is no, the build is not finished, no matter how good it looks in the launch screenshot.
+
+That mindset has shaped how I work beyond Webflow too. I spent a lot of time at KrishaWeb making older sites faster and easier to maintain, and I mentored 50+ interns at Bacancy. Teaching someone else to read your work forces you to write work that can be read.
+
+## If you are hiring or building
+
+I am a frontend and Webflow developer based in Ahmedabad, India, working with clients across time zones. If your Webflow site has become hard to edit, or you are planning a build that your team needs to maintain after launch, that is exactly the kind of work I do. You can reach me at [pratixmistry@gmail.com](mailto:pratixmistry@gmail.com).

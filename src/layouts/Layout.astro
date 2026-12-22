@@ -2,8 +2,7 @@
 import "../styles/global.css";
 import { DATA } from "@/data/resume";
 import { CONFIG } from "@/data/config";
-import NavbarIsland from "@/components/NavbarIsland";
-import { FlickeringGrid } from "@/components/magicui/flickering-grid";
+import Navbar from "@/components/Navbar.astro";
 
 interface Props {
   title?: string;
@@ -13,6 +12,7 @@ interface Props {
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
+  tags?: string[];
   noindex?: boolean;
 }
 
@@ -24,6 +24,7 @@ const {
   type = "website",
   publishedTime,
   modifiedTime,
+  tags,
   noindex = false,
 } = Astro.props;
 
@@ -32,7 +33,7 @@ const pathname = Astro.url.pathname.replace(/(.)\/$/, "$1");
 const canonical = canonicalURL ?? new URL(pathname, CONFIG.site.url).href;
 const pageTitle = title
   ? CONFIG.seo.titleTemplate.replace("%s", title).replace("%n", DATA.siteName)
-  : `${DATA.name} - ${DATA.designation}`;
+  : `${DATA.name} - ${DATA.designation} in Ahmedabad, India`;
 const ogImage = image
   ? image.startsWith("http")
     ? image
@@ -83,7 +84,18 @@ const structuredData =
             url: homeUrl,
             image: `${CONFIG.site.url}${DATA.avatarUrl}`,
             jobTitle: DATA.designation,
+            alternateName: DATA.siteName,
+            nationality: "Indian",
             description: DATA.description,
+            workLocation: {
+              "@type": "Place",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Ahmedabad",
+                addressRegion: "Gujarat",
+                addressCountry: "IN",
+              },
+            },
             email: DATA.contact.email,
             address: {
               "@type": "PostalAddress",
@@ -94,13 +106,23 @@ const structuredData =
             knowsAbout: [
               ...DATA.skills.map((skill) => skill.name),
               "Frontend development",
+              "Webflow development",
+              "Client-First Webflow development",
+              "Figma to Webflow",
               "Web accessibility",
-              "Web performance",
+              "Core Web Vitals",
+              "Technical SEO",
             ],
+            knowsLanguage: ["English", "Gujarati"],
             hasOccupation: {
               "@type": "Occupation",
               name: DATA.designation,
               skills: DATA.skills.map((skill) => skill.name).join(", "),
+              occupationLocation: [
+                { "@type": "City", name: "Ahmedabad" },
+                { "@type": "State", name: "Gujarat" },
+                { "@type": "Country", name: "India" },
+              ],
             },
             alumniOf: DATA.education.map((education) => ({
               "@type": "CollegeOrUniversity",
@@ -124,16 +146,18 @@ const structuredData =
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- FOUC prevention: apply stored theme before first paint.
-         Defaults to light to match NavbarIsland's ThemeProvider (defaultTheme="light"). -->
+    <!-- FOUC prevention: apply the stored theme (or the system preference
+         when none is stored) before first paint, matching the
+         theme toggle (system preference until the visitor chooses). -->
     <script is:inline>
       (function () {
         try {
-          if (localStorage.getItem("theme") === "dark") {
-            document.documentElement.classList.add("dark");
-          } else {
-            document.documentElement.classList.remove("dark");
-          }
+          var stored = localStorage.getItem("theme");
+          var dark =
+            stored === "dark" ||
+            (stored !== "light" &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.toggle("dark", dark);
         } catch (_) {}
       })();
     </script>
@@ -216,6 +240,8 @@ const structuredData =
     <meta property="og:type" content={type} />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
     {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+    {type === "article" && <meta property="article:author" content={DATA.name} />}
+    {tags?.map((tag) => <meta property="article:tag" content={tag} />)}
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -242,29 +268,23 @@ const structuredData =
 
     <!-- Plain-text summary for LLMs / answer engines -->
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    <link rel="alternate" type="application/rss+xml" title="Pratik Mistry — Blog" href="/rss.xml" />
     {structuredData && <script is:inline type="application/ld+json" set:html={structuredData} />}
   </head>
   <body class="min-h-screen bg-background font-sans antialiased relative">
-    <!-- FlickeringGrid header background - matches template exactly -->
-    <div class="absolute inset-0 top-0 left-0 right-0 h-25 overflow-hidden z-0">
-      <FlickeringGrid
-        client:load
-        className="h-full w-full"
-        squareSize={2}
-        gridGap={2}
-        style={{
-          maskImage: "linear-gradient(to bottom, black, transparent)",
-          WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
-        }}
-      />
+    <!-- Dot-grid header background (CSS only, fades out downward) -->
+    <div
+      aria-hidden="true"
+      class="dot-grid absolute inset-x-0 top-0 h-25 overflow-hidden text-foreground"
+      style="mask-image: linear-gradient(to bottom, black, transparent); -webkit-mask-image: linear-gradient(to bottom, black, transparent);"
+    >
     </div>
-
     <!-- Main content wrapper - matches template's z-10 container exactly -->
     <main class="relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-5">
       <slot />
     </main>
 
-    <!-- Navbar: ThemeProvider + TooltipProvider + Navbar all in one React island -->
-    <NavbarIsland client:load />
+    <!-- Static dock; theme toggle is inline script, no island -->
+    <Navbar />
   </body>
 </html>
