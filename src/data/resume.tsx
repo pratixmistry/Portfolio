@@ -163,7 +163,7 @@ logoUrl: "", // no local logo file; an initials badge is shown
   ],
   projects: [
     {
-      title: "ADVAITA INTELLIGENCE",
+      title: "Advaita Intelligence",
       href: "https://www.acaiplatform.ai/",
       description:
         "Marketing site for Advaita Intelligence, an AI analytics platform. Built the frontend in React and TypeScript.",
@@ -171,7 +171,7 @@ logoUrl: "", // no local logo file; an initials badge is shown
       image: "/platforms.webp",
     },
      {
-      title: "21 MEDIA",
+      title: "21 Media",
       href: "https://www.21media.in/",
       description:
         "Designed and developed a digital experience for 21Media, a creative agency focused on brand storytelling, Webflow development, and performance marketing.",

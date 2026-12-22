@@ -166,6 +166,14 @@ export default function HomePage() {
                 <p className="text-muted-foreground max-w-[600px]">
                   {DATA.designation}
                 </p>
+                <p className="text-sm text-muted-foreground">
+                  Ahmedabad, India · Open to frontend and Webflow roles,
+                  remote or on-site
+                </p>
+                <p className="text-sm font-medium">
+                  10+ Webflow sites · 5+ frontend projects · 50+ interns
+                  mentored
+                </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 {DATA.sections.contact.availability ? (
