@@ -83,11 +83,10 @@ function WorkSummary({ work }: { work: Work }) {
 export default function WorkSection() {
   return (
     <div className="w-full grid gap-6">
-      {DATA.work.map((work, index) => (
+      {DATA.work.map((work) => (
         <details
           key={work.company}
           name="work"
-          open={index === 0}
           className="group w-full"
         >
           <summary className="cursor-pointer list-none rounded-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
