@@ -1,5 +1,5 @@
 import { Icons } from "@/components/icons";
-import { House } from "lucide-react";
+import { House, NotebookPen } from "lucide-react";
 
 export const DATA = {
   name: "Pratik Mistry",
@@ -94,6 +94,7 @@ export const DATA = {
   ],
   navbar: [
     { href: "/", icon: House, label: "Home" },
+    { href: "/blog", icon: NotebookPen, label: "Blog" },
   ],
   contact: {
     email: "pratixmistry@gmail.com",
