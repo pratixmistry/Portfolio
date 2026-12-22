@@ -43,9 +43,9 @@ export const DATA = {
       heading: "My Recent Travels",
       // Shown on the homepage, matched by alt text; the full gallery is on /travel
       featured: [
-        "Pratik leaning on a motorcycle in riding gear",
-        "Motorcyclist in a red jacket riding beside the sea at sunset",
-        "Sun setting between hills, reflected in a still lake",
+        "Close-up of rough, foaming sea waves",
+        "Person photographing a sandy beach at golden hour",
+        "Feet in sneakers at the edge of a dark sand beach as a wave rolls in",
       ],
       link: { label: "See all photos", href: "/travel" },
     },
