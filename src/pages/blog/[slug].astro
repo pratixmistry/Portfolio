@@ -59,8 +59,8 @@ const jsonLd = JSON.stringify({
   image: image
     ? image.startsWith("http")
       ? image
-    : `${CONFIG.site.url}${image}`
-    : `${CONFIG.site.url}${DATA.ogImage}`,
+      : `${CONFIG.site.url}${image}`
+    : `${CONFIG.site.url}/og/${slug}.png`,
   url: `${CONFIG.site.url}/blog/${slug}`,
   mainEntityOfPage: `${CONFIG.site.url}/blog/${slug}`,
   inLanguage: "en-IN",
@@ -91,7 +91,7 @@ const jsonLd = JSON.stringify({
 <Layout
   title={title}
   description={summary}
-  image={image}
+  image={image ?? `/og/${slug}.png`}
   canonicalURL={`${CONFIG.site.url}/blog/${slug}`}
   type="article"
   publishedTime={publishedAt}
