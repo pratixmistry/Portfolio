@@ -3,7 +3,6 @@ import BlurFade from "@/components/magicui/blur-fade";
 import { DATA } from "@/data/resume";
 import { toParagraphs } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
-import { SkillIcon } from "@/components/skill-icons";
 import ContactSection from "@/components/section/contact-section";
 import PhotosSection from "@/components/section/photos-section";
 import ProjectsSection from "@/components/section/projects-section";
@@ -118,8 +117,7 @@ const sectionComponents: Record<string, React.ReactNode> = {
             <li key={skill.name}>
               <BlurFade delay={id * 0.03}>
                 <span className="inline-flex h-9 items-center gap-2 rounded-lg border bg-background px-3 text-sm font-medium">
-<SkillIcon name={skill.name} className="size-5 shrink-0" />
-                  {skill.name}
+{skill.name}
                 </span>
               </BlurFade>
             </li>
