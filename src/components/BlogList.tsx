@@ -1,6 +1,5 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import { ChevronRight } from "lucide-react";
-import { MotionConfig } from "motion/react";
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -26,7 +25,6 @@ interface BlogListProps {
 
 export default function BlogList({ posts, allPostsCount, pagination, pageSize }: BlogListProps) {
   return (
-    <MotionConfig reducedMotion="user">
       <section id="blog">
         <BlurFade delay={BLUR_FADE_DELAY}>
           <h1 className="text-2xl font-semibold tracking-tight mb-4">
@@ -122,6 +120,5 @@ export default function BlogList({ posts, allPostsCount, pagination, pageSize }:
           </BlurFade>
         )}
       </section>
-    </MotionConfig>
   );
 }

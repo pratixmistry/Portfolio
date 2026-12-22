@@ -4,5 +4,6 @@ import HomePage from "@/components/HomePage";
 ---
 
 <Layout>
-  <HomePage client:load />
+  {/* Static: no hydration. Only the navbar island ships JS. */}
+  <HomePage />
 </Layout>

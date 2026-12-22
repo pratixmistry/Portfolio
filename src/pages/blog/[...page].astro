@@ -31,7 +31,6 @@ const posts = page.data.map((post) => ({
   noindex={page.total === 0}
 >
   <BlogList
-    client:load
     posts={posts}
     allPostsCount={page.total}
     pagination={{

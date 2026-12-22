@@ -1,7 +1,5 @@
 import React from "react";
-import { MotionConfig } from "motion/react";
 import BlurFade from "@/components/magicui/blur-fade";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DATA } from "@/data/resume";
 import { toParagraphs } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
@@ -148,18 +146,18 @@ export default function HomePage() {
     .map(([key]) => key);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-dvh flex flex-col gap-12 sm:gap-14 relative">
+    <div className="min-h-dvh flex flex-col gap-12 sm:gap-14 relative">
         <section id="hero">
           <div className="mx-auto w-full max-w-2xl space-y-6">
-            <Avatar className="size-24 md:size-31 border rounded-full shadow-lg ring-4 ring-muted">
-              <AvatarImage
-                alt={DATA.name}
-                src={DATA.avatarUrl}
-                className="object-cover"
-              />
-              <AvatarFallback>{DATA.initials}</AvatarFallback>
-            </Avatar>
+            <img
+              alt={DATA.name}
+              src={DATA.avatarUrl}
+              width={320}
+              height={320}
+              fetchPriority="high"
+              decoding="async"
+              className="size-24 md:size-31 border rounded-full shadow-lg ring-4 ring-muted object-cover"
+            />
             <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-4">
               <div className="gap-1 flex flex-col">
                 <h1 className="font-bold text-3xl sm:text-4xl lg:text-3xl tracking-tight">
@@ -206,10 +204,9 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-        {orderedSections.map((key) => (
-          <React.Fragment key={key}>{sectionComponents[key]}</React.Fragment>
-        ))}
-      </div>
-    </MotionConfig>
+      {orderedSections.map((key) => (
+        <React.Fragment key={key}>{sectionComponents[key]}</React.Fragment>
+      ))}
+    </div>
   );
 }

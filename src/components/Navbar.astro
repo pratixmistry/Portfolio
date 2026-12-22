@@ -1,0 +1,100 @@
+---
+import { DATA } from "@/data/resume";
+import { Moon, Sun } from "lucide-react";
+
+// Static dock: no React island. Links are plain anchors, tooltips are CSS,
+// and the theme toggle is a few lines of inline script using the same
+// localStorage key the Layout FOUC script reads.
+const socials = Object.entries(DATA.contact.social).filter(
+  ([, social]) => social.navbar,
+);
+const iconBox =
+  "relative flex aspect-square size-12 shrink-0 items-center justify-center rounded-xl cursor-pointer bg-background p-0 text-foreground hover:bg-muted backdrop-blur-3xl border border-border transition-colors";
+const tooltip =
+  "pointer-events-none absolute bottom-full left-1/2 mb-3 -translate-x-1/2 whitespace-nowrap rounded-xl bg-primary px-4 py-2 text-sm text-primary-foreground opacity-0 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.3)] transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100";
+---
+
+<div class="pointer-events-none fixed inset-x-0 bottom-4 z-30 flex justify-center">
+  <nav
+    aria-label="Primary"
+    class="z-50 h-[66px] pointer-events-auto relative p-2 w-fit mx-auto origin-bottom max-[379px]:scale-[0.85] flex items-center gap-2 border bg-card/90 backdrop-blur-3xl shadow-[0_0_10px_3px] shadow-primary/5 rounded-xl"
+  >
+    {
+      DATA.navbar.map((item) => {
+        const Icon = item.icon;
+        const isExternal = item.href.startsWith("http");
+        return (
+          <a
+            href={item.href}
+            aria-label={item.label}
+            target={isExternal ? "_blank" : undefined}
+            rel={isExternal ? "noopener noreferrer" : undefined}
+            class="group relative"
+          >
+            <span class={iconBox}>
+              <span class="flex size-6 items-center justify-center">
+                <Icon className="size-full" aria-hidden />
+              </span>
+            </span>
+            <span class={tooltip} aria-hidden="true">
+              {item.label}
+            </span>
+          </a>
+        );
+      })
+    }
+    <span class="h-2/4 m-auto w-px bg-border" aria-hidden="true"></span>
+    {
+      socials.map(([name, social]) => {
+        const Icon = social.icon;
+        const isExternal = social.url.startsWith("http");
+        return (
+          <a
+            href={social.url}
+            aria-label={social.name}
+            target={isExternal ? "_blank" : undefined}
+            rel={isExternal ? "noopener noreferrer" : undefined}
+            class="group relative"
+          >
+            <span class={iconBox}>
+              <span class="flex size-6 items-center justify-center">
+                <Icon className="size-full" aria-hidden />
+              </span>
+            </span>
+            <span class={tooltip} aria-hidden="true">
+              {name}
+            </span>
+          </a>
+        );
+      })
+    }
+    <span class="h-2/4 m-auto w-px bg-border" aria-hidden="true"></span>
+    <button
+      type="button"
+      id="theme-toggle"
+      aria-label="Toggle theme"
+      class="group relative"
+    >
+      <span
+        class="relative flex aspect-square size-12 shrink-0 items-center justify-center rounded-xl cursor-pointer bg-background p-0 text-muted-foreground hover:text-foreground hover:bg-muted backdrop-blur-3xl border border-border transition-colors"
+      >
+        <span class="flex size-6 items-center justify-center">
+          <Sun className="size-full dark:hidden" aria-hidden />
+          <Moon className="hidden size-full dark:block" aria-hidden />
+        </span>
+      </span>
+      <span class={tooltip} aria-hidden="true">Theme</span>
+    </button>
+  </nav>
+</div>
+
+<script is:inline>
+  document
+    .getElementById("theme-toggle")
+    ?.addEventListener("click", function () {
+      var dark = document.documentElement.classList.toggle("dark");
+      try {
+        localStorage.setItem("theme", dark ? "dark" : "light");
+      } catch (_) {}
+    });
+</script>

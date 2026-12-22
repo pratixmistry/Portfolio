@@ -1,10 +1,3 @@
-import { useState } from "react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { DATA } from "@/data/resume";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -13,10 +6,8 @@ const LOGO_CLASS =
   "size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border flex-none";
 
 function LogoImage({ src, alt }: { src: string; alt: string }) {
-  const [imageError, setImageError] = useState(false);
-
-  // No logo (or it failed to load): an initials badge the same size and shape
-  if (!src || imageError) {
+  // No logo file: an initials badge the same size and shape
+  if (!src) {
     return (
       <div
         className={cn(
@@ -34,8 +25,11 @@ function LogoImage({ src, alt }: { src: string; alt: string }) {
     <img
       src={src}
       alt={alt}
+      width={40}
+      height={40}
+      loading="lazy"
+      decoding="async"
       className={cn(LOGO_CLASS, "overflow-hidden object-contain")}
-      onError={() => setImageError(true)}
     />
   );
 }
@@ -51,20 +45,22 @@ function WorkSummary({ work }: { work: Work }) {
           <div className="font-medium text-base leading-none flex items-center gap-2">
             {work.company}
             <span className="relative inline-flex items-center w-3.5 h-3.5">
-                <ChevronRight
-                  className={cn(
-                    "absolute h-3.5 w-3.5 shrink-0 text-muted-foreground stroke-2 transition-all duration-300 ease-out",
-                    "translate-x-0 opacity-0",
-                    "group-hover:translate-x-1 group-hover:opacity-100",
-                    "group-data-[state=open]:opacity-0 group-data-[state=open]:translate-x-0",
-                  )}
-                />
-                <ChevronDown
-                  className={cn(
-                    "absolute h-3.5 w-3.5 shrink-0 text-muted-foreground stroke-2 transition-all duration-200",
-                    "opacity-0 rotate-0",
-                    "group-data-[state=open]:opacity-100 group-data-[state=open]:rotate-180",
-                  )}
+              <ChevronRight
+                className={cn(
+                  "absolute h-3.5 w-3.5 shrink-0 text-muted-foreground stroke-2 transition-all duration-300 ease-out",
+                  "translate-x-0 opacity-0",
+                  "group-hover:translate-x-1 group-hover:opacity-100",
+                  "group-open:opacity-0 group-open:translate-x-0",
+                )}
+                aria-hidden
+              />
+              <ChevronDown
+                className={cn(
+                  "absolute h-3.5 w-3.5 shrink-0 text-muted-foreground stroke-2 transition-all duration-200",
+                  "opacity-0 rotate-0",
+                  "group-open:opacity-100 group-open:rotate-180",
+                )}
+                aria-hidden
               />
             </span>
           </div>
@@ -82,26 +78,21 @@ function WorkSummary({ work }: { work: Work }) {
   );
 }
 
+// Native <details> accordion: expandable with zero JavaScript. The shared
+// `name` keeps only one entry open at a time in supporting browsers.
 export default function WorkSection() {
   return (
-    <Accordion type="single" collapsible className="w-full grid gap-6">
+    <div className="w-full grid gap-6">
       {DATA.work.map((work) => (
-        <AccordionItem
-          key={work.company}
-          value={work.company}
-          className="w-full border-b-0 grid gap-2"
-        >
-          <AccordionTrigger className="hover:no-underline p-0 cursor-pointer transition-colors rounded-none group [&>svg]:hidden">
+        <details key={work.company} name="work" className="group w-full">
+          <summary className="cursor-pointer list-none rounded-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
             <WorkSummary work={work} />
-          </AccordionTrigger>
-          <AccordionContent
-            forceMount
-            className="p-0 ml-13 text-sm text-muted-foreground"
-          >
+          </summary>
+          <p className="ml-13 pt-2 text-sm text-muted-foreground">
             {work.description}
-          </AccordionContent>
-        </AccordionItem>
+          </p>
+        </details>
       ))}
-    </Accordion>
+    </div>
   );
 }
