@@ -1,6 +1,20 @@
-// Skill brand marks, inlined so they inherit the theme colour and need
-// no network requests. Paths from Simple Icons (CC0 1.0); the brand
+// Skill brand marks in their brand colours, inlined so they need
+// no network requests. Next.js uses currentColor (its brand colour is
+// black, invisible on dark backgrounds). Paths from Simple Icons (CC0 1.0); the brand
 // names and logos remain trademarks of their respective owners.
+
+const COLORS: Record<string, string> = {
+  Webflow: "#146EF5",
+  React: "#61DAFB",
+  "Next.js": "currentColor",
+  TypeScript: "#3178C6",
+  JavaScript: "#F7DF1E",
+  HTML: "#E34F26",
+  CSS: "#1572B6",
+  "Tailwind CSS": "#06B6D4",
+  Astro: "#BC52EE",
+  "Node.js": "#5FA04E",
+};
 
 const PATHS: Record<string, string> = {
   'Webflow':
@@ -37,7 +51,7 @@ export function SkillIcon({
   return (
     <svg
       viewBox="0 0 24 24"
-      fill="currentColor"
+      fill={COLORS[name] ?? "currentColor"}
       aria-hidden
       className={className}
     >

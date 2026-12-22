@@ -35,6 +35,19 @@
 
 /* Theme color tokens (:root / .dark) are injected from src/data/config.ts in Layout.astro */
 
+@layer components {
+  /* Static dot grid: the FlickeringGrid look with no canvas and no JS.
+     Pair with a mask-image gradient to fade it out. */
+  .dot-grid {
+    background-image: radial-gradient(
+      circle,
+      color-mix(in srgb, currentColor 40%, transparent) 1px,
+      transparent 1.5px
+    );
+    background-size: 4px 4px;
+  }
+}
+
 @layer base {
   * {
     @apply border-border;

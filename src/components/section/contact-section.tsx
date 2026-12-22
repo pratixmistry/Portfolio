@@ -19,6 +19,14 @@ export default function ContactSection() {
           <span className="text-background text-sm font-medium">{DATA.sections.contact.label}</span>
         )}
       </div>
+      <div
+        aria-hidden
+        className="dot-grid absolute inset-x-0 top-0 h-1/2 rounded-t-xl text-foreground"
+        style={{
+          maskImage: "linear-gradient(to bottom, black, transparent)",
+          WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
+        }}
+      />
       <div className="relative flex flex-col items-center gap-4 text-center">
         <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
           {DATA.sections.contact.heading}

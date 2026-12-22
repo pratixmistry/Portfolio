@@ -246,6 +246,13 @@ const structuredData =
     {structuredData && <script is:inline type="application/ld+json" set:html={structuredData} />}
   </head>
   <body class="min-h-screen bg-background font-sans antialiased relative">
+    <!-- Dot-grid header background (CSS only, fades out downward) -->
+    <div
+      aria-hidden="true"
+      class="dot-grid absolute inset-x-0 top-0 h-25 overflow-hidden text-foreground"
+      style="mask-image: linear-gradient(to bottom, black, transparent); -webkit-mask-image: linear-gradient(to bottom, black, transparent);"
+    >
+    </div>
     <!-- Main content wrapper - matches template's z-10 container exactly -->
     <main class="relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-5">
       <slot />
