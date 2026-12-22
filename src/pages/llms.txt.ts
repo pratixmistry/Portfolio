@@ -59,7 +59,7 @@ export const GET: APIRoute = async () => {
           "",
           ...posts.map(
             (post) =>
-              `- [${post.data.title}](${CONFIG.site.url}/blog/${post.id}/): ${post.data.summary}`,
+              `- [${post.data.title}](${CONFIG.site.url}/blog/${post.id}): ${post.data.summary}`,
           ),
           "",
         ]

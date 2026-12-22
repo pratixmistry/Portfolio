@@ -8,7 +8,7 @@ import { unified } from "@astrojs/markdown-remark";
 import rehypePrettyCode from "rehype-pretty-code";
 import { remarkCodeMeta } from "./src/lib/remark-code-meta.ts";
 import { CONFIG } from "./src/data/config.ts";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 
 // Leave /blog out of the sitemap until there is at least one post (it's noindex while empty)
 const hasBlogPosts = readdirSync(new URL("./src/content/blog", import.meta.url), {
@@ -48,6 +48,22 @@ export default defineConfig({
     mdx(), // inherits markdown.processor
     sitemap({
       filter: (page) => hasBlogPosts || !new URL(page).pathname.startsWith("/blog"),
+      serialize: (item) => {
+        const slug = new URL(item.url).pathname.match(/^\/blog\/(.+)$/)?.[1];
+        if (slug) {
+          try {
+            const raw = readFileSync(
+              new URL(`./src/content/blog/${slug}.mdx`, import.meta.url),
+              "utf8",
+            );
+            const date =
+              raw.match(/updatedAt:\s*"?([\d-]+)"?/)?.[1] ??
+              raw.match(/publishedAt:\s*"?([\d-]+)"?/)?.[1];
+            if (date) item.lastmod = new Date(date).toISOString();
+          } catch {}
+        }
+        return item;
+      },
     }),
   ],
 });

@@ -2,12 +2,56 @@
 import Layout from "@/layouts/Layout.astro";
 import { PhotoGallery } from "@/components/section/photos-section";
 import { DATA } from "@/data/resume";
+import { CONFIG } from "@/data/config";
 ---
 
 <Layout
-  title="Travel"
-  description={`Photos from ${DATA.name}'s motorcycle rides and travels.`}
+  title="Travel photos"
+  description={`Travel and motorcycle photography by ${DATA.name}, a frontend and Webflow developer based in Ahmedabad, India.`}
 >
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: CONFIG.site.url },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "Travel",
+              item: `${CONFIG.site.url}/travel`,
+            },
+          ],
+        },
+        {
+          "@type": "CollectionPage",
+          "@id": `${CONFIG.site.url}/travel`,
+          name: `${DATA.name} - Travel photos`,
+          url: `${CONFIG.site.url}/travel`,
+          inLanguage: "en-IN",
+          about: {
+            "@type": "Person",
+            "@id": `${CONFIG.site.url}/#person`,
+            name: DATA.name,
+          },
+          mainEntity: {
+            "@type": "ImageGallery",
+            image: DATA.photos.map((photo) => ({
+              "@type": "ImageObject",
+              contentUrl: `${CONFIG.site.url}${photo.src}`,
+              caption: photo.alt,
+              width: photo.width,
+              height: photo.height,
+            })),
+          },
+        },
+      ],
+    }).replace(/</g, "\\u003c")}
+  />
   <section id="travel" class="flex flex-col gap-y-6">
     <div class="flex flex-col gap-y-2">
       <a

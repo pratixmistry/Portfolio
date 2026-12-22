@@ -15,11 +15,12 @@ export const GET: APIRoute = async (context) => {
     title: `${DATA.name} — Blog`,
     description: DATA.description,
     site: context.site ?? CONFIG.site.url,
+    trailingSlash: false,
     items: sorted.map((post) => ({
       title: post.data.title,
       description: post.data.summary,
       pubDate: new Date(post.data.publishedAt),
-      link: `/blog/${post.id}/`,
+      link: `/blog/${post.id}`,
       categories: post.data.tags,
     })),
   });
