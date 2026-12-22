@@ -152,7 +152,7 @@ export const DATA = {
       badges: [],
       location: "Ahmedabad, IN",
       title: "Frontend Developer",
-      logoUrl: "", // no local logo file; an initials badge is shown
+      logoUrl: "/logos/krishaweb.png",
       start: "Jul 2023",
       end: "Sep 2025",
       description:
@@ -164,7 +164,7 @@ export const DATA = {
       school: "Ganpat University",
       href: "https://www.ganpatuniversity.ac.in/",
       degree: "Bachelor of Technology, Computer Engineering",
-logoUrl: "", // no local logo file; an initials badge is shown
+      logoUrl: "/logos/ganpat-university.png",
       start: "2019",
       end: "2023",
     },
