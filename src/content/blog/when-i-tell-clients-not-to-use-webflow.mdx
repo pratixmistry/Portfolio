@@ -1,0 +1,46 @@
+---
+title: "When I tell clients not to use Webflow"
+publishedAt: "2026-12-24"
+author: "Pratik Mistry"
+summary: "I build Webflow sites for a living, and I still talk some clients out of it. Here are the honest signals that a project needs React or Next.js instead."
+tags: ["Webflow", "Frontend", "React", "Next.js"]
+image: "/og/home.png"
+---
+
+I build Webflow sites for a living. Client-First structure, Finsweet Attributes, GSAP interactions, the full stack. So when I tell a client not to use Webflow, it is not because I cannot build it there. It is because I have seen what happens when the wrong tool wins the argument.
+
+Webflow is excellent at what it is for: marketing sites, landing pages, blogs, portfolios, small e-commerce. A site whose job is to explain, convince, and convert, and that a non-developer needs to update without calling me. That covers most of the 10+ Webflow sites I have shipped, and for those, I would pick it again.
+
+Here is when I start pushing back.
+
+## Your site is actually an application
+
+If users log in and do things, dashboards, saved state, permissions, workflows, that is an app wearing a website's clothes. Webflow can fake pieces of this with embeds and third-party tools, but every fake adds a dependency, a monthly bill, and a failure point nobody owns.
+
+I have built data-heavy dashboards in React at Bacancy. That is the right tool there: real state, real components, tests, and a codebase a team can grow. Forcing that into Webflow saves money in month one and costs it back by month six.
+
+## Your content model is complicated
+
+Webflow's CMS is good until it is not. Deeply nested relationships, thousands of items with complex filtering, content that comes from another system through an API and changes constantly. Finsweet Attributes stretches the CMS a long way, and I use it often, but there is a point where you are building a database inside a page builder.
+
+If your content team needs workflows, approvals, localisation at scale, or an API other products consume, a headless setup with Next.js will age better.
+
+## You need full control of performance and code
+
+Webflow sites can be fast. I optimise Core Web Vitals on every build. But you do not control everything it ships, and some pages will carry weight you cannot remove.
+
+When performance is the product, or when the site needs custom logic, server-side rendering strategies, or integrations with internal systems, code wins. My own portfolio is Astro, not Webflow, for exactly this reason: I wanted zero JavaScript and full control, and I wrote about removing 500 KB of it.
+
+## Your team already has developers
+
+This one surprises people. If you have frontend developers in-house, Webflow can become a wall between them and the site. No Git workflow, no code review, no tests, no staging that behaves like production. For a marketing team without developers, that trade is worth it. For an engineering-led company, it creates friction every single week.
+
+## The question I actually ask
+
+Before recommending anything, I ask one question: who will update this site in a year, and what will they need to change?
+
+If the answer is a marketer changing copy, images, and landing pages, Webflow. If the answer is a product team shipping features, React or Next.js. If the answer is both, a Webflow marketing site with the app built separately is often the honest architecture, and pretending one tool does both is how projects get stuck.
+
+Tools are not loyalty. The best build is the one your team can still maintain when I am not in the room.
+
+If you are deciding between Webflow and a coded build and want a straight answer, write to me at pratixmistry@gmail.com. If Webflow is wrong for you, I will tell you before you pay anyone.
