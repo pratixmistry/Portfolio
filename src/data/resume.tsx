@@ -128,7 +128,7 @@ export const DATA = {
         name: "X",
         url: "https://x.com/pratixmistry",
         icon: Icons.x,
-        navbar: true,
+        navbar: false,
       },
     },
   },
